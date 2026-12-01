@@ -1,6 +1,6 @@
 {
   "repository": "biocypher/biocypher",
-  "ref": "2652a1f245e99447999b4187cacebcd0d2eb1094",
+  "ref": "52611c59112b06807ebea76ca844f71216631011",
   "path": "docs/agents",
   "files": [
     "llms-adapters.txt",

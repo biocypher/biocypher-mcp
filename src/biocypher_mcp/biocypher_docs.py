@@ -20,8 +20,8 @@ from typing import Any, Dict, Literal
 
 BIOCYPHER_DOCS_REPO = "biocypher/biocypher"
 
-# Commit the snapshot was taken from (head of biocypher #605).
-BIOCYPHER_DOCS_REF = "2652a1f245e99447999b4187cacebcd0d2eb1094"
+# Commit the snapshot was taken from (biocypher-v0.18.0, main as of 2026-12-01).
+BIOCYPHER_DOCS_REF = "52611c59112b06807ebea76ca844f71216631011"
 
 BIOCYPHER_DOCS_DIR = "docs/agents"
 
