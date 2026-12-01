@@ -774,6 +774,15 @@ class TestValidateSchemaConfig:
         result = validate_schema_config(schema_config_content=content)
         assert any("input_label" in w for w in result["warnings"])
 
+    def test_edge_source_and_target_are_known_fields(self):
+        content = (
+            "gene to disease association:\n  represented_as: edge\n"
+            "  input_label: gene_disease\n  source: gene\n  target: disease\n"
+        )
+        result = validate_schema_config(schema_config_content=content)
+        assert result["valid"] is True
+        assert not any("unknown field" in w for w in result["warnings"])
+
     def test_deprecated_preferred_id_warns(self):
         content = (
             "protein:\n  represented_as: node\n  input_label: protein\n"

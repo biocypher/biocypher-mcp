@@ -49,6 +49,7 @@ _KNOWN_SCHEMA_FIELDS = {
     "label_as_edge",  # deprecated; name the class after the label, use `synonym_for`
     "db_collection_name",
     "source",
+    "target",
 }
 
 
