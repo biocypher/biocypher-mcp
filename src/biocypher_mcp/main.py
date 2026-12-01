@@ -46,7 +46,7 @@ _KNOWN_SCHEMA_FIELDS = {
     "properties",
     "exclude_properties",
     "inherit_properties",
-    "label_as_edge",
+    "label_as_edge",  # deprecated; name the class after the label, use `synonym_for`
     "db_collection_name",
     "source",
 }
@@ -1014,6 +1014,14 @@ def _validate_schema_entry(name: str, entry: Any) -> Dict[str, List[str]]:
         )
     elif entry.get("preferred_id") is not None:
         warnings.append(f"'{name}': 'preferred_id' is deprecated; prefer 'namespace'.")
+
+    # label_as_edge deprecation handling.
+    if entry.get("label_as_edge") is not None:
+        warnings.append(
+            f"'{name}': 'label_as_edge' is deprecated; name the class after the "
+            f"edge label ('{entry['label_as_edge']}') and set 'synonym_for' to the "
+            "ontology class it replaces."
+        )
 
     # input_label / label_in_input.
     if entry.get("input_label") is None and entry.get("label_in_input") is None:

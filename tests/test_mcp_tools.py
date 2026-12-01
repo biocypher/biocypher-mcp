@@ -785,6 +785,28 @@ class TestValidateSchemaConfig:
             "deprecated" in w and "preferred_id" in w for w in result["warnings"]
         )
 
+    def test_deprecated_label_as_edge_warns(self):
+        content = (
+            "gene to disease association:\n  represented_as: edge\n"
+            "  input_label: gene_disease\n  label_as_edge: PERTURBED_IN_DISEASE\n"
+        )
+        result = validate_schema_config(schema_config_content=content)
+        assert result["valid"] is True
+        assert any(
+            "deprecated" in w and "label_as_edge" in w and "synonym_for" in w
+            for w in result["warnings"]
+        )
+
+    def test_synonym_for_does_not_warn(self):
+        content = (
+            "perturbed in disease:\n  represented_as: edge\n"
+            "  input_label: gene_disease\n"
+            "  synonym_for: gene to disease association\n"
+        )
+        result = validate_schema_config(schema_config_content=content)
+        assert result["valid"] is True
+        assert not any("label_as_edge" in w for w in result["warnings"])
+
     def test_oversized_content_rejected(self):
         big = "a:\n  represented_as: node\n  input_label: a\n" + (
             "#x" * (11 * 1024 * 1024)
