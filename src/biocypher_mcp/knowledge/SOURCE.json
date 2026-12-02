@@ -1,0 +1,12 @@
+{
+  "repository": "biocypher/biocypher",
+  "ref": "52611c59112b06807ebea76ca844f71216631011",
+  "path": "docs/agents",
+  "files": [
+    "llms-adapters.txt",
+    "llms-biocypher-config.txt",
+    "llms-pitfalls.txt",
+    "llms-schema-config.txt",
+    "llms.txt"
+  ]
+}

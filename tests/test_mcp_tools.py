@@ -774,6 +774,15 @@ class TestValidateSchemaConfig:
         result = validate_schema_config(schema_config_content=content)
         assert any("input_label" in w for w in result["warnings"])
 
+    def test_edge_source_and_target_are_known_fields(self):
+        content = (
+            "gene to disease association:\n  represented_as: edge\n"
+            "  input_label: gene_disease\n  source: gene\n  target: disease\n"
+        )
+        result = validate_schema_config(schema_config_content=content)
+        assert result["valid"] is True
+        assert not any("unknown field" in w for w in result["warnings"])
+
     def test_deprecated_preferred_id_warns(self):
         content = (
             "protein:\n  represented_as: node\n  input_label: protein\n"
@@ -784,6 +793,28 @@ class TestValidateSchemaConfig:
         assert any(
             "deprecated" in w and "preferred_id" in w for w in result["warnings"]
         )
+
+    def test_deprecated_label_as_edge_warns(self):
+        content = (
+            "gene to disease association:\n  represented_as: edge\n"
+            "  input_label: gene_disease\n  label_as_edge: PERTURBED_IN_DISEASE\n"
+        )
+        result = validate_schema_config(schema_config_content=content)
+        assert result["valid"] is True
+        assert any(
+            "deprecated" in w and "label_as_edge" in w and "synonym_for" in w
+            for w in result["warnings"]
+        )
+
+    def test_synonym_for_does_not_warn(self):
+        content = (
+            "perturbed in disease:\n  represented_as: edge\n"
+            "  input_label: gene_disease\n"
+            "  synonym_for: gene to disease association\n"
+        )
+        result = validate_schema_config(schema_config_content=content)
+        assert result["valid"] is True
+        assert not any("label_as_edge" in w for w in result["warnings"])
 
     def test_oversized_content_rejected(self):
         big = "a:\n  represented_as: node\n  input_label: a\n" + (
